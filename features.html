@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netra - Features</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a73e8;
+            --secondary: #0d47a1;
+            --accent: #4ecdc4;
+            --dark: #1a2a6c;
+            --light: #f5f7fa;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header styles */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero section */
+        .features-hero {
+            background: linear-gradient(rgba(26, 42, 108, 0.9), rgba(43, 88, 118, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232b5876"/><path d="M0 0L100 100" stroke="%231a2a6c" stroke-width="2"/><path d="M100 0L0 100" stroke="%231a2a6c" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .features-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .features-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Features section */
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 3rem;
+            color: var(--dark);
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 1rem auto 0;
+            font-size: 1.1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+        
+        .feature-content {
+            padding: 1.8rem;
+            flex-grow: 1;
+        }
+        
+        .feature-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .feature-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .feature-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list i {
+            color: var(--success);
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        /* Tabs section for additional features */
+        .tabs-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 4rem;
+        }
+        
+        .tabs-header {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .tab-btn {
+            padding: 1.2rem 1.5rem;
+            background: transparent;
+            border: none;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 2rem;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-content h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .tab-content p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tab-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .tab-feature {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .tab-feature i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .tab-feature div h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .tab-feature div p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        /* Stats section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--dark), var(--secondary));
+            color: white;
+            padding: 5rem 0;
+            margin: 5rem 0;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-item {
+            padding: 1.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* CTA section */
+        .cta-section {
+            text-align: center;
+            padding: 4rem 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 4rem;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .cta-section p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            background: #3bb4ac;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            margin-left: 1rem;
+        }
+        
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .tab-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav li {
+                margin: 0.8rem 1.5rem;
+            }
+            
+            .features-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tabs-header {
+                flex-direction: column;
+            }
+            
+            .btn-container {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .features-hero {
+                padding: 3rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .feature-img {
+                height: 160px;
+                font-size: 3rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-traffic-light"></i>
+                Netra<span>AI</span>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#" class="active">Features</a></li>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="features-hero">
+        <div class="container">
+            <h1>Intelligent Traffic Management Features</h1>
+            <p>Discover how Netra's AI-powered solutions transform urban mobility and reduce congestion</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-title">
+            <h2>Core Features</h2>
+            <p>Essential capabilities that make Netra the leading traffic optimization solution</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-img">
+                    <i class="fas fa-car-side"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Vehicle Detection</h3>
+                    <p>Advanced computer vision algorithms accurately detect and classify vehicles in real-time, even in challenging weather conditions.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Real-time vehicle tracking</li>
+                        <li><i class="fas fa-check"></i> Multi-class vehicle classification</li>
+                        <li><i class="fas fa-check"></i> Weather-resistant detection</li>
+                        <li><i class="fas fa-check"></i> 99.2% accuracy rate</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-img">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Density Calculation</h3>
+                    <p>Precisely measure traffic density across road segments to optimize flow and predict potential congestion points.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Real-time density mapping</li>
+                        <li><i class="fas fa-check"></i> Congestion prediction</li>
+                        <li><i class="fas fa-check"></i> Historical trend analysis</li>
+                        <li><i class="fas fa-check"></i> Capacity optimization</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-img">
+                    <i class="fas fa-traffic-light"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Adaptive Signal Timing</h3>
+                    <p>Dynamically adjust traffic signal patterns based on real-time traffic conditions to minimize wait times and improve flow.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Real-time signal optimization</li>
+                        <li><i class="fas fa-check"></i> Predictive timing adjustments</li>
+                        <li><i class="fas fa-check"></i> Priority-based signal control</li>
+                        <li><i class="fas fa-check"></i> Reduced wait times by up to 42%</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-img">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Simulation Dashboard</h3>
+                    <p>Comprehensive visualization of traffic patterns, system performance, and predictive analytics in an intuitive interface.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Real-time traffic visualization</li>
+                        <li><i class="fas fa-check"></i> Performance metrics tracking</li>
+                        <li><i class="fas fa-check"></i> Predictive scenario modeling</li>
+                        <li><i class="fas fa-check"></i> Customizable reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-title">
+            <h2>Advanced Features</h2>
+            <p>Additional capabilities for comprehensive traffic management systems</p>
+        </div>
+        
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="emergency">Emergency Preemption</button>
+                <button class="tab-btn" data-tab="predictive">Predictive Modeling</button>
+                <button class="tab-btn" data-tab="coordination">Multi-Junction Coordination</button>
+                <button class="tab-btn" data-tab="pedestrian">Pedestrian Detection</button>
+            </div>
+            
+            <div class="tab-content active" id="emergency-tab">
+                <h3>Emergency Vehicle Preemption</h3>
+                <p>Netra's AI system detects emergency vehicles and automatically adjusts traffic signals to create a green wave along their route, reducing emergency response times by up to 40%.</p>
+                
+                <div class="tab-features">
+                    <div class="tab-feature">
+                        <i class="fas fa-ambulance"></i>
+                        <div>
+                            <h4>Priority Routing</h4>
+                            <p>Automatically clear paths for emergency vehicles based on their destination.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Response Time Reduction</h4>
+                            <p>Cut emergency response times by up to 40% with optimized routing.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <h4>Real-time Tracking</h4>
+                            <p>Integrate with emergency vehicle GPS systems for precise tracking.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Safety First</h4>
+                            <p>Ensure safe passage for emergency vehicles while minimizing disruption to regular traffic.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="predictive-tab">
+                <h3>Predictive Traffic Modeling</h3>
+                <p>Using historical data, weather information, and real-time inputs, Netra's predictive algorithms forecast traffic patterns up to 60 minutes in advance, allowing proactive congestion prevention.</p>
+                
+                <div class="tab-features">
+                    <div class="tab-feature">
+                        <i class="fas fa-brain"></i>
+                        <div>
+                            <h4>AI-Powered Predictions</h4>
+                            <p>Machine learning algorithms continuously improve prediction accuracy.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-cloud-sun-rain"></i>
+                        <div>
+                            <h4>Weather Integration</h4>
+                            <p>Incorporate weather data to predict traffic pattern changes.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-history"></i>
+                        <div>
+                            <h4>Historical Analysis</h4>
+                            <p>Leverage years of traffic data to identify patterns and trends.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-road"></i>
+                        <div>
+                            <h4>Congestion Forecasting</h4>
+                            <p>Predict congestion points before they form and take preventive action.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="coordination-tab">
+                <h3>Multi-Junction Coordination</h3>
+                <p>Netra synchronizes traffic signals across multiple intersections to create optimized traffic flow corridors, reducing stops and delays throughout the network.</p>
+                
+                <div class="tab-features">
+                    <div class="tab-feature">
+                        <i class="fas fa-project-diagram"></i>
+                        <div>
+                            <h4>Network Optimization</h4>
+                            <p>Coordinate signals across entire districts for optimal flow.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-wave-square"></i>
+                        <div>
+                            <h4>Green Wave Technology</h4>
+                            <p>Create synchronized green lights along major corridors.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-balance-scale"></i>
+                        <div>
+                            <h4>Balanced Flow</h4>
+                            <p>Balance the needs of competing traffic flows in real-time.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-sliders-h"></i>
+                        <div>
+                            <h4>Adaptive Coordination</h4>
+                            <p>Continuously adjust coordination patterns based on current conditions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="pedestrian-tab">
+                <h3>Pedestrian Detection & Safety</h3>
+                <p>Computer vision algorithms detect pedestrians at crosswalks and adjust signal timings to ensure safe crossing, with special considerations for accessibility needs.</p>
+                
+                <div class="tab-features">
+                    <div class="tab-feature">
+                        <i class="fas fa-walking"></i>
+                        <div>
+                            <h4>Crosswalk Detection</h4>
+                            <p>Identify pedestrians waiting to cross and adjust signals accordingly.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-universal-access"></i>
+                        <div>
+                            <h4>Accessibility Features</h4>
+                            <p>Extended crossing times for elderly and disabled pedestrians.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-school"></i>
+                        <div>
+                            <h4>School Zone Safety</h4>
+                            <p>Special protocols for school zones during peak hours.</p>
+                        </div>
+                    </div>
+                    <div class="tab-feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>
+                            <h4>Smartphone Integration</h4>
+                            <p>Pedestrian crossing requests via smartphone apps.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Proven Results</h2>
+                <p>Netra's impact on urban traffic management in numbers</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">42%</div>
+                    <div class="stat-label">Reduction in Wait Times</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">28%</div>
+                    <div class="stat-label">Lower Emissions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">15%</div>
+                    <div class="stat-label">Fuel Savings</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">96%</div>
+                    <div class="stat-label">System Uptime</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="cta-section">
+            <h2>Ready to Transform Your City's Traffic?</h2>
+            <p>Join municipalities around the world that are using Netra to create smarter, more efficient transportation networks.</p>
+            <div class="btn-container">
+                <a href="#" class="btn">Request a Demo</a>
+                <a href="#" class="btn btn-outline">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Netra AI</h3>
+                    <p>Intelligent traffic optimization for smarter cities and better urban mobility.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Solutions</h3>
+                    <ul>
+                        <li><a href="#">Urban Traffic Management</a></li>
+                        <li><a href="#">Smart City Integration</a></li>
+                        <li><a href="#">Public Transportation</a></li>
+                        <li><a href="#">Emergency Vehicle Preemption</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">White Papers</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@netra-ai.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Tech Park, Innovation City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Netra AI Traffic Optimization System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('show');
+        });
+        
+        // Tab functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Animate stats counter
+        function animateStats() {
+            const statValues = document.querySelectorAll('.stat-value');
+            const durations = [2000, 2200, 2400, 2600];
+            const increments = [42, 28, 15, 96];
+            
+            statValues.forEach((stat, index) => {
+                let start = 0;
+                const end = increments[index];
+                const duration = durations[index];
+                const increment = end / (duration / 16);
+                
+                const timer = setInterval(() => {
+                    start += increment;
+                    if (start >= end) {
+                        stat.textContent = end + (index === 3 ? '%' : '%');
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(start) + (index === 3 ? '%' : '%');
+                    }
+                }, 16);
+            });
+        }
+        
+        // Start animation when stats are in viewport
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.stats-section'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netra - Traffic Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a73e8;
+            --secondary: #0d47a1;
+            --accent: #4ecdc4;
+            --dark: #1a2a6c;
+            --light: #f5f7fa;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gray: #6c757d;
+            --sidebar: #1a2a6c;
+            --header: #ffffff;
+            --card-bg: #ffffff;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar styles */
+        .sidebar {
+            width: 250px;
+            background: var(--sidebar);
+            color: white;
+            padding: 1.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 0 0.5rem;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .sidebar-menu a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .sidebar-menu i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        /* Main content area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header styles */
+        .header {
+            background: var(--header);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #f5f7fa;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            width: 300px;
+        }
+        
+        .search-bar input {
+            border: none;
+            background: transparent;
+            padding: 0.5rem;
+            width: 100%;
+            outline: none;
+        }
+        
+        .search-bar i {
+            color: var(--gray);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info {
+            margin-right: 1rem;
+            text-align: right;
+        }
+        
+        .user-name {
+            font-weight: 600;
+        }
+        
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Dashboard content */
+        .dashboard-content {
+            padding: 2rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .dashboard-header p {
+            color: var(--gray);
+        }
+        
+        /* Stats grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        .stat-icon.blue {
+            background: rgba(26, 115, 232, 0.1);
+            color: var(--primary);
+        }
+        
+        .stat-icon.green {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+        
+        .stat-icon.orange {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning);
+        }
+        
+        .stat-icon.red {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--danger);
+        }
+        
+        .stat-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .stat-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Charts and maps area */
+        .charts-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .chart-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-header h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        
+        .chart-actions {
+            display: flex;
+        }
+        
+        .chart-actions button {
+            background: #f5f7fa;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .traffic-map {
+            height: 300px;
+            background: #eaeaea;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .map-overlay select {
+            border: none;
+            padding: 0.5rem;
+            outline: none;
+        }
+        
+        .traffic-chart {
+            height: 300px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        /* Traffic signals */
+        .signals-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .signal-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .signal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .signal-header h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        
+        .signal-status {
+            display: flex;
+            align-items: center;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+        
+        .status-inactive {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--danger);
+        }
+        
+        .signal-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .signal-control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .control-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+        
+        .control-value {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .traffic-light {
+            width: 100px;
+            height: 220px;
+            background: #222;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+            padding: 15px 0;
+            margin: 0 auto;
+        }
+        
+        .light {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #444;
+        }
+        
+        .light.active.red {
+            background: var(--danger);
+            box-shadow: 0 0 20px var(--danger);
+        }
+        
+        .light.active.yellow {
+            background: var(--warning);
+            box-shadow: 0 0 20px var(--warning);
+        }
+        
+        .light.active.green {
+            background: var(--success);
+            box-shadow: 0 0 20px var(--success);
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+                padding: 1rem 0.5rem;
+            }
+            
+            .logo span {
+                display: none;
+            }
+            
+            .sidebar-menu a span {
+                display: none;
+            }
+            
+            .sidebar-menu i {
+                margin-right: 0;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+                order: 2;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                margin-bottom: 0;
+                margin-right: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-bar {
+                width: 200px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-bar {
+                width: 100%;
+                margin: 1rem 0;
+            }
+            
+            .user-menu {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .charts-container, .signals-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-traffic-light"></i>
+            Netra<span>AI</span>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li><a href="index.html" class="active"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+            <li><a href="#"><i class="fas fa-map-marked-alt"></i> <span>Traffic Map</span></a></li>
+            <li><a href="#"><i class="fas fa-traffic-light"></i> <span>Signals</span></a></li>
+            <li><a href="#"><i class="fas fa-chart-line"></i> <span>Analytics</span></a></li>
+            <li><a href="#"><i class="fas fa-car"></i> <span>Vehicle Detection</span></a></li>
+            <li><a href="#"><i class="fas fa-users"></i> <span>Pedestrian Analysis</span></a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search junctions, signals...">
+            </div>
+            
+            <div class="user-menu">
+                <div class="user-info">
+                    <div class="user-name">Alex Morgan</div>
+                    <div class="user-role">Traffic Manager</div>
+                </div>
+                <div class="user-avatar">AM</div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>Traffic Management Dashboard</h1>
+                <p>Monitor and control city traffic in real-time</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>1,842</h3>
+                        <p>Vehicles Detected</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-traffic-light"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>28</h3>
+                        <p>Signals Active</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>42%</h3>
+                        <p>Wait Time Reduced</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <p>Congestion Points</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Map -->
+            <div class="charts-container">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Live Traffic Map</h3>
+                        <div class="chart-actions">
+                            <button><i class="fas fa-sync-alt"></i></button>
+                            <button><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="traffic-map" id="live-demo">
+                        <div class="map-overlay">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 8px;"></i>
+                            <select>
+                                <option>Downtown District</option>
+                                <option>Financial District</option>
+                                <option>Residential Zone</option>
+                            </select>
+                        </div>
+                        <!-- Map visualization would go here -->
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #eaeaea, #d0d0d0); display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                            <div style="text-align: center;">
+                                <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                <p>Live Traffic Map</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Traffic Flow Analytics</h3>
+                        <div class="chart-actions">
+                            <button><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="traffic-chart">
+                        <!-- Chart visualization would go here -->
+                        <div style="text-align: center;">
+                            <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <p>Traffic Flow Chart</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traffic Signals -->
+            <div class="signals-container">
+                <div class="signal-card">
+                    <div class="signal-header">
+                        <h3>Junction A - Downtown</h3>
+                        <span class="signal-status status-active">Active</span>
+                    </div>
+                    <div class="traffic-light">
+                        <div class="light red active"></div>
+                        <div class="light yellow"></div>
+                        <div class="light green"></div>
+                    </div>
+                    <div class="signal-controls">
+                        <div class="signal-control">
+                            <span class="control-label">Wait Time</span>
+                            <span class="control-value">42s</span>
+                        </div>
+                        <div class="signal-control">
+                            <span class="control-label">Vehicle Count</span>
+                            <span class="control-value">128</span>
+                        </div>
+                        <div class="signal-control">
+                            <span class="control-label">Density</span>
+                            <span class="control-value">High</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="signal-card">
+                    <div class="signal-header">
+                        <h3>Junction B - Main St</h3>
+                        <span class="signal-status status-active">Active</span>
+                    </div>
+                    <div class="traffic-light">
+                        <div class="light red"></div>
+                        <div class="light yellow"></div>
+                        <div class="light green active"></div>
+                    </div>
+                    <div class="signal-controls">
+                        <div class="signal-control">
+                            <span class="control-label">Wait Time</span>
+                            <span class="control-value">28s</span>
+                        </div>
+                        <div class="signal-control">
+                            <span class="control-label">Vehicle Count</span>
+                            <span class="control-value">84</span>
+                        </div>
+                        <div class="signal-control">
+                            <span class="control-label">Density</span>
+                            <span class="control-value">Medium</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="signal-card">
+                    <div class="signal-header">
+                        <h3>Junction C - Riverside</h3>
+                        <span class="signal-status status-inactive">Maintenance</span>
+                    </div>
+                    <div class="traffic-light">
+                        <div class="light red"></div>
+                        <div class="light yellow active"></div>
+                        <div class="light green"></div>
+                    </div>
+                    <div class="signal-controls">
+                        <div class="signal-control">
+                            <span class="control-label">Wait Time</span>
+                            <span class="control-value">60s</span>
+                        </div>
+                        <div class="signal-control">
+                            <span class="control-label">Vehicle Count</span>
+                            <span class="control-value">42</span>
+                        </div>
+                        <div class="signal-control">
+                            <span class="control-label">Density</span>
+                            <span class="control-value">Low</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Simulate live data updates
+        function updateStats() {
+            // Randomly update vehicle count
+            const vehicleCount = Math.floor(Math.random() * 100) + 1800;
+            document.querySelector('.stat-info h3').innerText = vehicleCount.toLocaleString();
+            
+            // Randomly update wait time reduction
+            const waitTimeReduction = Math.floor(Math.random() * 10) + 38;
+            document.querySelectorAll('.stat-info h3')[2].innerText = waitTimeReduction + '%';
+            
+            // Update time on page
+            const now = new Date();
+            document.querySelector('.dashboard-header p').innerText = 
+                'Monitor and control city traffic in real-time | Last updated: ' + 
+                now.toLocaleTimeString();
+        }
+        
+        // Initial update
+        updateStats();
+        
+        // Update every 10 seconds
+        setInterval(updateStats, 10000);
+        
+        // Traffic light simulation
+        function simulateTrafficLights() {
+            const lightsA = document.querySelectorAll('.signal-card:nth-child(1) .light');
+            const lightsB = document.querySelectorAll('.signal-card:nth-child(2) .light');
+            const lightsC = document.querySelectorAll('.signal-card:nth-child(3) .light');
+            
+            let state = 0;
+            
+            setInterval(() => {
+                // Remove active class from all lights
+                lightsA.forEach(light => light.classList.remove('active'));
+                lightsB.forEach(light => light.classList.remove('active'));
+                lightsC.forEach(light => light.classList.remove('active'));
+                
+                // Set lights based on state
+                if (state === 0) {
+                    // Junction A: Red, Junction B: Green, Junction C: Yellow
+                    lightsA[0].classList.add('active');
+                    lightsB[2].classList.add('active');
+                    lightsC[1].classList.add('active');
+                    
+                    // Update wait times
+                    document.querySelectorAll('.signal-controls .control-value')[0].innerText = '42s';
+                    document.querySelectorAll('.signal-controls .control-value')[3].innerText = '28s';
+                    document.querySelectorAll('.signal-controls .control-value')[6].innerText = '60s';
+                } else if (state === 1) {
+                    // Junction A: Yellow, Junction B: Yellow, Junction C: Red
+                    lightsA[1].classList.add('active');
+                    lightsB[1].classList.add('active');
+                    lightsC[0].classList.add('active');
+                    
+                    // Update wait times
+                    document.querySelectorAll('.signal-controls .control-value')[0].innerText = '48s';
+                    document.querySelectorAll('.signal-controls .control-value')[3].innerText = '34s';
+                    document.querySelectorAll('.signal-controls .control-value')[6].innerText = '60s';
+                } else {
+                    // Junction A: Green, Junction B: Red, Junction C: Yellow
+                    lightsA[2].classList.add('active');
+                    lightsB[0].classList.add('active');
+                    lightsC[1].classList.add('active');
+                    
+                    // Update wait times
+                    document.querySelectorAll('.signal-controls .control-value')[0].innerText = '28s';
+                    document.querySelectorAll('.signal-controls .control-value')[3].innerText = '42s';
+                    document.querySelectorAll('.signal-controls .control-value')[6].innerText = '60s';
+                }
+                
+                state = (state + 1) % 3;
+            }, 5000);
+        }
+        
+        // Start simulation
+        simulateTrafficLights();
+        
+        // Responsive sidebar toggle (for mobile)
+        document.querySelector('.logo').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('collapsed');
+        });
+    </script>
+</body>
+</html>
